@@ -249,10 +249,6 @@ TEXTS = {
             "mijozimiz shengen vizasini muvaffaqiyatli qo'lga kiritdi ✅\n\n"
             "👇 <b>Pastdagi menyudan kerakli bo'limni tanlang</b>"
         ),
-        "mgr_location_btn": "📍 Manzil",
-        "mgr_about_btn": "🏢 Biz haqimizda",
-        "mgr_license_btn": "📜 Litsenziya",
-        "mgr_complaint_btn": "📝 Taklif va shikoyatlar",
         "voucher_terms": (
             "🎁 <b>«TEZ NATIJA 7» VAUCHERI — $300</b>\n\n"
             "Tabriklaymiz! 🎉 Siz <b>«Tez Natija 7»</b> ishtirokchisi sifatida <b>$300 lik sayohat vaucheriga</b> ega bo'ldingiz.\n\n"
@@ -362,6 +358,13 @@ TEXTS = {
             "❓ <b>Shartlar bilan tanishib chiqdingizmi?</b>"
         ),
         "voucher_pay_btn": "💳 To'lash (Payme)",
+        "voucher_start": (
+            "🎁 <b>«TEZ NATIJA 7» VAUCHERI — $300</b>\n\n"
+            "Tabriklaymiz! 🎉 Siz <b>«Tez Natija 7»</b> ishtirokchisi sifatida <b>$300 lik sayohat vaucheriga</b> ega bo'ldingiz.\n\n"
+            "✈️ Vaucheringiz <b>6 oy davomida kuchda qolishini</b> xohlaysizmi yoki uni <b>yaqiningizga sovg'a qilmoqchimisiz</b>? "
+            "Unda <b>hoziroq faollashtiring!</b>\n\n"
+            "👇 <b>Kerakli tugmani tanlang:</b>"
+        ),
     },
     "ru": {
         "choose_language": "🌐 Iltimos, tilni tanlang / Пожалуйста, выберите язык:",
@@ -466,10 +469,6 @@ TEXTS = {
             "из них 500+ клиентов успешно получили шенгенскую визу ✅\n\n"
             "👇 <b>Выберите нужный раздел в меню ниже</b>"
         ),
-        "mgr_location_btn": "📍 Адрес",
-        "mgr_about_btn": "🏢 О нас",
-        "mgr_license_btn": "📜 Лицензия",
-        "mgr_complaint_btn": "📝 Предложения и жалобы",
         "voucher_terms": (
             "🎁 <b>ВАУЧЕР «ТЕЗ НАТИЖА 7» — $300</b>\n\n"
             "Поздравляем! 🎉 Как участник <b>«Тез Натижа 7»</b>, вы получили <b>туристический ваучер на $300</b>.\n\n"
@@ -579,6 +578,13 @@ TEXTS = {
             "❓ <b>Вы ознакомились с условиями?</b>"
         ),
         "voucher_pay_btn": "💳 Оплатить (Payme)",
+        "voucher_start": (
+            "🎁 <b>ВАУЧЕР «ТЕЗ НАТИЖА 7» — $300</b>\n\n"
+            "Поздравляем! 🎉 Как участник <b>«Тез Натижа 7»</b>, вы получили <b>туристический ваучер на $300</b>.\n\n"
+            "✈️ Хотите, чтобы ваучер <b>действовал 6 месяцев</b>, или хотите <b>подарить его близкому</b>? "
+            "Тогда <b>активируйте его прямо сейчас!</b>\n\n"
+            "👇 <b>Выберите нужную кнопку:</b>"
+        ),
     },
 }
 
@@ -715,9 +721,11 @@ class RawKeyboard(types.JsonSerializable):
 def get_main_reply_keyboard(lang):
     t = TEXTS[lang]
     rows = [
-        [{"text": t["menu_voucher"]}],
+        [{"text": t["menu_voucher"]}],                                    # butun qator
         [{"text": t["menu_tariffs"]}, {"text": t["menu_manager"]}],
+        [{"text": t["menu_location"]}, {"text": t["menu_info"]}],
         [{"text": t["menu_free_channel"]}, {"text": t["menu_premium_channel"]}],
+        [{"text": t["menu_complaint"]}],                                  # butun qator
     ]
     return RawKeyboard({"keyboard": rows, "resize_keyboard": True})
 
@@ -803,6 +811,20 @@ def send_welcome(message):
         )
     else:
         send_main_menu(message.chat.id, lang)
+
+
+@bot.message_handler(commands=["vaucher"])
+def cmd_voucher(message):
+    save_user(message.chat.id)
+    lang = get_lang(message.chat.id) or DEFAULT_LANG
+    send_voucher_terms(message.chat.id, lang)
+
+
+@bot.message_handler(commands=["menejer"])
+def cmd_manager(message):
+    save_user(message.chat.id)
+    lang = get_lang(message.chat.id) or DEFAULT_LANG
+    send_manager_contact(message.chat.id, lang)
 
 
 @bot.message_handler(commands=["myid"])
@@ -983,28 +1005,7 @@ def send_manager_contact(chat_id, lang):
     phone_label = "Telefon" if lang == "uz" else "Телефон"
     phones_text = "\n".join(f"{phone_label}: {p}" for p in PHONE_NUMBERS)
     text = TEXTS[lang]["phone_reply"].format(phones=phones_text, admin=ADMIN_USERNAME)
-    t = TEXTS[lang]
-    markup = types.InlineKeyboardMarkup(row_width=2)
-    markup.add(
-        types.InlineKeyboardButton(t["mgr_location_btn"], callback_data="mgr_location"),
-        types.InlineKeyboardButton(t["mgr_about_btn"], callback_data="info_about"),
-    )
-    markup.add(
-        types.InlineKeyboardButton(t["mgr_license_btn"], callback_data="info_license"),
-        types.InlineKeyboardButton(t["mgr_complaint_btn"], callback_data="mgr_complaint"),
-    )
-    bot.send_message(chat_id, text, parse_mode="HTML", reply_markup=markup)
-
-
-@bot.callback_query_handler(func=lambda call: call.data in ("mgr_location", "mgr_complaint"))
-def manager_extra(call):
-    chat_id = call.message.chat.id
-    lang = get_lang(chat_id) or DEFAULT_LANG
-    bot.answer_callback_query(call.id)
-    if call.data == "mgr_location":
-        send_location(chat_id, lang)
-    else:
-        start_complaint(chat_id, lang)
+    bot.send_message(chat_id, text, parse_mode="HTML")
 
 
 # ==========================================
@@ -1117,7 +1118,8 @@ def send_voucher_terms(chat_id, lang):
     """Vaucher bo'limi: qisqa tushuntirish + Shartlar / Ro'yxatdan o'tkazish / Sovg'a tugmalari."""
     if voucher_state.get(chat_id, {}).get("step") != "waiting_admin":
         voucher_state.pop(chat_id, None)
-    bot.send_message(chat_id, voucher_fmt(lang, "voucher_terms"), parse_mode="HTML",
+    # Shartlar bu yerda chiqmaydi — ular ro'yxatdan o'tishda, "Tanishib chiqdingizmi?" bosqichida ko'rsatiladi
+    bot.send_message(chat_id, voucher_fmt(lang, "voucher_start"), parse_mode="HTML",
                      reply_markup=voucher_action_markup(lang))
 
 
@@ -1640,8 +1642,16 @@ def home():
 def setup_menu_button():
     """Xabar yozish joyidagi ko'k «Menu» tugmasi: /start buyrug'i."""
     try:
-        bot.set_my_commands([types.BotCommand("start", "Botni ishga tushirish")])
-        bot.set_my_commands([types.BotCommand("start", "Запустить бота")], language_code="ru")
+        bot.set_my_commands([
+            types.BotCommand("start", "Botni ishga tushirish"),
+            types.BotCommand("vaucher", "Vaucherni ro'yxatdan o'tkazish"),
+            types.BotCommand("menejer", "Menejer bilan aloqa"),
+        ])
+        bot.set_my_commands([
+            types.BotCommand("start", "Запустить бота"),
+            types.BotCommand("vaucher", "Регистрация ваучера"),
+            types.BotCommand("menejer", "Связь с менеджером"),
+        ], language_code="ru")
         bot.set_chat_menu_button(menu_button=types.MenuButtonCommands("commands"))
     except Exception as e:
         print(f"Menu tugmasini sozlashda xatolik: {e}")
