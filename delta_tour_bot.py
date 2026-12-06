@@ -213,7 +213,12 @@ TEXTS = {
             "👥 10 000+ mijozimiz allaqachon unutilmas sayohatga chiqdi, shundan 500+ "
             "mijozimiz shengen vizasini muvaffaqiyatli qo'lga kiritdi ✅"
         ),
-        "location_caption": "📍 Bizning ofisimiz manzili. Kutib qolamiz!",
+        "location_caption": (
+            "📍 <b>Delta Tour — Yunusobod filiali</b>\n\n"
+            "Sizni <b>Yunusobod filialimizda</b> kutib qolamiz! ☕️\n"
+            "Keling, <b>orzuingizdagi sayohatni</b> birga rejalashtiramiz ✈️\n\n"
+            "📞 +998 90 823 90 00 | +998 90 814 90 00"
+        ),
         "phone_reply": "👤 <b>Menejer bilan bog'lanish:</b>\n\nTelegram: {admin}\n{phones}",
         "greeting_reply": "Va alaykum assalom! Sizga qanday yordam bera olamiz? 😊",
         "thanks_reply": "Arzimaydi! Doim xizmatingizdamiz 🦅",
@@ -335,7 +340,11 @@ TEXTS = {
             "Iltimos, menejerimizga murojaat qiling: {admin}\n📞 {phones}"
         ),
         "voucher_cancel_btn": "❌ Bekor qilish",
-        "voucher_cancelled": "Vaucher rasmiylashtirish bekor qilindi.",
+        "voucher_cancelled": (
+            "❌ Ro'yxatdan o'tkazish bekor qilindi.\n\n"
+            "🎁 Lekin <b>$300 lik vaucheringiz</b> hali ham sizni kutmoqda! Fikringiz o'zgarsa — "
+            "<b>«🎟 Vaucherni ro'yxatdan o'tkazish»</b> tugmasini bosing."
+        ),
         "premium_intro": (
             "💎 <b>DELTA TOUR PREMIUM KANALI</b>\n\n"
             "Bu kanalda sizni nimalar kutmoqda:\n\n"
@@ -365,6 +374,7 @@ TEXTS = {
             "Unda <b>hoziroq faollashtiring!</b>\n\n"
             "👇 <b>Kerakli tugmani tanlang:</b>"
         ),
+        "reminders_off": "🔕 Eslatmalar o'chirildi. Kerak bo'lsa, pastdagi menyudan foydalaning.",
     },
     "ru": {
         "choose_language": "🌐 Iltimos, tilni tanlang / Пожалуйста, выберите язык:",
@@ -437,7 +447,12 @@ TEXTS = {
             "👥 Более 10 000 наших клиентов уже отправились в незабываемое путешествие, "
             "из них 500+ клиентов успешно получили шенгенскую визу ✅"
         ),
-        "location_caption": "📍 Адрес нашего офиса. Ждём вас!",
+        "location_caption": (
+            "📍 <b>Delta Tour — Юнусабадский филиал</b>\n\n"
+            "Ждём вас в нашем <b>Юнусабадском филиале</b>! ☕️\n"
+            "Приходите — вместе спланируем <b>путешествие вашей мечты</b> ✈️\n\n"
+            "📞 +998 90 823 90 00 | +998 90 814 90 00"
+        ),
         "phone_reply": "👤 <b>Связь с менеджером:</b>\n\nTelegram: {admin}\n{phones}",
         "greeting_reply": "И вам здравствуйте! Чем можем помочь? 😊",
         "thanks_reply": "Не за что! Всегда к вашим услугам 🦅",
@@ -555,7 +570,11 @@ TEXTS = {
             "Пожалуйста, свяжитесь с менеджером: {admin}\n📞 {phones}"
         ),
         "voucher_cancel_btn": "❌ Отмена",
-        "voucher_cancelled": "Оформление ваучера отменено.",
+        "voucher_cancelled": (
+            "❌ Регистрация отменена.\n\n"
+            "🎁 Но <b>ваш ваучер на $300</b> всё ещё ждёт вас! Если передумаете — нажмите кнопку "
+            "<b>«🎟 Регистрация ваучера»</b>."
+        ),
         "premium_intro": (
             "💎 <b>ПРЕМИУМ КАНАЛ DELTA TOUR</b>\n\n"
             "Что вас ждёт в этом канале:\n\n"
@@ -585,6 +604,7 @@ TEXTS = {
             "Тогда <b>активируйте его прямо сейчас!</b>\n\n"
             "👇 <b>Выберите нужную кнопку:</b>"
         ),
+        "reminders_off": "🔕 Напоминания отключены. При необходимости воспользуйтесь меню ниже.",
     },
 }
 
@@ -635,7 +655,6 @@ HOLIDAYS = {
 bot = telebot.TeleBot(BOT_TOKEN)
 
 pending_users = {}
-REMINDER_DELAY_SECONDS = 24 * 60 * 60  # 24 soat
 
 # Taklif/shikoyat kutilayotgan foydalanuvchilar (chat_id to'plami)
 awaiting_complaint = set()
@@ -761,8 +780,9 @@ def send_main_menu(chat_id, lang):
                      reply_markup=get_main_reply_keyboard(lang))
 
 
-def send_premium_intro(chat_id, lang):
+def send_premium_intro(chat_id, lang, user=None):
     """"Obuna bo'lish" bo'limi: Premium kanal haqida va tariflar."""
+    remind_add(chat_id, lang, "obuna", user)
     t = TEXTS[lang]
     markup = types.InlineKeyboardMarkup(row_width=1)
     for key, tariff in TARIFFS[lang].items():
@@ -795,7 +815,7 @@ def send_welcome(message):
         voucher_pending_start.discard(message.chat.id)
         bot.send_message(message.chat.id, TEXTS[lang]["greeting"], parse_mode="HTML",
                          reply_markup=get_main_reply_keyboard(lang))
-        send_voucher_terms(message.chat.id, lang)
+        send_voucher_terms(message.chat.id, lang, message.from_user)
         return
 
     if lang is None:
@@ -817,7 +837,7 @@ def send_welcome(message):
 def cmd_voucher(message):
     save_user(message.chat.id)
     lang = get_lang(message.chat.id) or DEFAULT_LANG
-    send_voucher_terms(message.chat.id, lang)
+    send_voucher_terms(message.chat.id, lang, message.from_user)
 
 
 @bot.message_handler(commands=["menejer"])
@@ -843,7 +863,7 @@ def set_language(call):
         voucher_pending_start.discard(chat_id)
         bot.send_message(chat_id, TEXTS[lang]["greeting"], parse_mode="HTML",
                          reply_markup=get_main_reply_keyboard(lang))
-        send_voucher_terms(chat_id, lang)
+        send_voucher_terms(chat_id, lang, call.from_user)
         return
     send_main_menu(chat_id, lang)
 
@@ -899,7 +919,7 @@ def show_tariff(call):
     user_id = call.from_user.id
 
     pending_users[user_id] = {"tariff": key, "confirmed": False, "lang": lang}
-    threading.Thread(target=schedule_reminder, args=(user_id, key), daemon=True).start()
+    remind_add(call.message.chat.id, lang, "obuna", call.from_user)
 
     text = t["tariff_detail"].format(
         name=tariff["name"], period=tariff["period"], price=tariff["price"],
@@ -929,6 +949,7 @@ def paid_confirmation(call):
 
     if user.id in pending_users:
         pending_users[user.id]["confirmed"] = True
+    remind_stop(call.message.chat.id, "obuna", "Bajarildi")
 
     send_sticker_safe(call.message.chat.id, "thanks_for_choosing")
 
@@ -946,7 +967,7 @@ def send_location(chat_id, lang):
     bot.send_location(chat_id, OFFICE_LATITUDE, OFFICE_LONGITUDE)
     try:
         with open(OFFICE_PHOTO, "rb") as photo:
-            bot.send_photo(chat_id, photo, caption=TEXTS[lang]["location_caption"])
+            bot.send_photo(chat_id, photo, caption=TEXTS[lang]["location_caption"], parse_mode="HTML")
     except FileNotFoundError:
         pass
 
@@ -1044,6 +1065,57 @@ def back_to_menu(call):
 
 
 # ==========================================
+# KUNLIK ESLATMALAR (5 kun, har kuni 11:00)
+# Ro'yxat Google Sheets "ESLATMALAR" varag'ida turadi,
+# eslatmalarni Apps Script o'zi yuboradi (Render qayta ishga tushsa ham yo'qolmaydi).
+# ==========================================
+
+def _api_background(action, **data):
+    threading.Thread(target=voucher_api, args=(action,), kwargs=data, daemon=True).start()
+
+
+def remind_add(chat_id, lang, turi, user=None):
+    """Mijoz bo'limga kirdi — eslatma ro'yxatiga qo'shamiz (har turga bir marta)."""
+    if chat_id in VOUCHER_ADMIN_IDS:
+        return
+    name = ""
+    if user is not None:
+        name = " ".join(x for x in [getattr(user, "first_name", ""), getattr(user, "last_name", "")] if x)
+        if getattr(user, "username", None):
+            name += f" (@{user.username})"
+    _api_background("remind_add", chatId=str(chat_id), lang=lang, turi=turi, name=name)
+
+
+def remind_stop(chat_id, turi, reason):
+    _api_background("remind_stop", chatId=str(chat_id), turi=turi, reason=reason)
+
+
+@bot.callback_query_handler(func=lambda call: call.data in ("rem_vaucher", "rem_obuna"))
+def reminder_open(call):
+    chat_id = call.message.chat.id
+    lang = get_lang(chat_id) or DEFAULT_LANG
+    bot.answer_callback_query(call.id)
+    if call.data == "rem_vaucher":
+        send_voucher_terms(chat_id, lang, call.from_user)
+    else:
+        send_premium_intro(chat_id, lang, call.from_user)
+
+
+@bot.callback_query_handler(func=lambda call: call.data.startswith("rem_off_"))
+def reminder_off(call):
+    chat_id = call.message.chat.id
+    lang = get_lang(chat_id) or DEFAULT_LANG
+    turi = call.data.replace("rem_off_", "")
+    remind_stop(chat_id, turi, "O'chirildi")
+    bot.answer_callback_query(call.id)
+    try:
+        bot.edit_message_reply_markup(chat_id, call.message.message_id, reply_markup=None)
+    except Exception:
+        pass
+    bot.send_message(chat_id, TEXTS[lang]["reminders_off"])
+
+
+# ==========================================
 # VAUCHER BO'LIMI («Tez Natija 7»)
 # Ma'lumotlar Google Sheets "Vaucherlar TN7" jadvalida saqlanadi
 # (Apps Script orqali: check / reserve / activate / release)
@@ -1114,10 +1186,11 @@ def voucher_action_markup(lang):
     return markup
 
 
-def send_voucher_terms(chat_id, lang):
+def send_voucher_terms(chat_id, lang, user=None):
     """Vaucher bo'limi: qisqa tushuntirish + Shartlar / Ro'yxatdan o'tkazish / Sovg'a tugmalari."""
     if voucher_state.get(chat_id, {}).get("step") != "waiting_admin":
         voucher_state.pop(chat_id, None)
+    remind_add(chat_id, lang, "vaucher", user)
     # Shartlar bu yerda chiqmaydi — ular ro'yxatdan o'tishda, "Tanishib chiqdingizmi?" bosqichida ko'rsatiladi
     bot.send_message(chat_id, voucher_fmt(lang, "voucher_start"), parse_mode="HTML",
                      reply_markup=voucher_action_markup(lang))
@@ -1379,6 +1452,7 @@ def voucher_receipt(message):
         return
 
     state["step"] = "waiting_admin"
+    remind_stop(chat_id, "vaucher", "Bajarildi")
     num = state["code"][len(VOUCHER_PREFIX):]
     mode = "g" if state["mode"] == "gift" else "r"
     markup = types.InlineKeyboardMarkup(row_width=2)
@@ -1489,9 +1563,9 @@ def handle_text(message):
         if action == "menu_start":
             send_main_menu(chat_id, lang)
         elif action == "menu_voucher":
-            send_voucher_terms(chat_id, lang)
+            send_voucher_terms(chat_id, lang, message.from_user)
         elif action == "menu_tariffs":
-            send_premium_intro(chat_id, lang)
+            send_premium_intro(chat_id, lang, message.from_user)
         elif action == "menu_manager":
             send_manager_contact(chat_id, lang)
         elif action == "menu_info":
@@ -1532,34 +1606,6 @@ def handle_text(message):
         send_sticker_safe(chat_id, "thanks")
         bot.send_message(chat_id, TEXTS[lang]["thanks_reply"])
         return
-
-
-# ==========================================
-# 24 soatlik eslatma tizimi
-# ==========================================
-
-def schedule_reminder(user_id, tariff_key):
-    time.sleep(REMINDER_DELAY_SECONDS)
-
-    user_data = pending_users.get(user_id)
-    if user_data and not user_data.get("confirmed") and user_data.get("tariff") == tariff_key:
-        lang = user_data.get("lang", DEFAULT_LANG)
-        t = TEXTS[lang]
-        tariff = TARIFFS[lang][tariff_key]
-        text = t["reminder"].format(
-            name=tariff["name"], price=tariff["price"],
-            people=tariff["people"], gifts=tariff["gifts"],
-        )
-        markup = types.InlineKeyboardMarkup(row_width=1)
-        markup.add(types.InlineKeyboardButton(t["pay_btn"], url=PAYMENT_LINK))
-        markup.add(types.InlineKeyboardButton(t["paid_btn"], callback_data=f"paid_{tariff_key}"))
-        send_sticker_safe(user_id, "sorry")
-        try:
-            bot.send_message(user_id, text, parse_mode="HTML", reply_markup=markup)
-        except Exception as e:
-            print(f"Eslatma yuborishda xatolik ({user_id}): {e}")
-
-        pending_users.pop(user_id, None)
 
 
 # ==========================================
