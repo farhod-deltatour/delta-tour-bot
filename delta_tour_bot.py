@@ -294,8 +294,11 @@ TEXTS = {
         "voucher_blocked": "⛔️ Juda ko'p noto'g'ri urinish bo'ldi. Iltimos, <b>1 soatdan keyin</b> qayta urinib ko'ring yoki menejerga yozing: {admin}",
         "voucher_api_error": "⚠️ Hozir tekshirib bo'lmadi. Iltimos, birozdan keyin qayta urinib ko'ring yoki menejerga yozing: {admin}",
         "voucher_ok_code": "✅ Vaucher <b>{code}</b> topildi!",
-        "voucher_ask_gift_name": "🎁 Vaucherni kimga sovg'a qilasiz? <b>Uning ism va familiyasini</b> yozing:",
-        "voucher_ask_gift_phone": "📱 <b>Sovg'a oluvchining telefon raqamini</b> yozing:\n\n<i>Masalan: +998 90 123 45 67</i>",
+        "voucher_ask_gift_name": "🎁 <b>Iltimos, sovg'a qilmoqchi bo'lgan insoningizning ism va familiyasini yozing:</b>",
+        "voucher_ask_gift_phone": (
+            "📱 <b>Sovg'a qilmoqchi bo'lgan insoningizning yoki o'zingizning telefon raqamingizni yozing:</b>\n\n"
+            "<i>Masalan: +998 90 123 45 67 — yoki pastdagi «📱 Raqamni yuborish» tugmasini bosing</i>"
+        ),
         "voucher_confirm": (
             "📋 <b>Ma'lumotlaringiz:</b>\n\n"
             "🎟 Vaucher: <b>{code}</b>\n"
@@ -330,10 +333,14 @@ TEXTS = {
             "📞 {phones}\n💬 {admin}"
         ),
         "voucher_gift_done": (
-            "🎁 <b>Sovg'a vaucheri rasmiylashtirildi!</b>\n\n"
+            "🎁 <b>Sovg'a vaucheringiz tayyor!</b>\n\n"
             "🎟 Vaucher raqami: <b>{code}</b>\n"
+            "{name_line}"
             "⏳ Amal qiladi: <b>{until}</b> gacha\n\n"
-            "<b>Qog'oz vaucherni yaqiningizga topshiring</b> — u ofisimizga shu vaucher bilan keladi."
+            "💝 Endi <b>vaucheringizni sovg'a qilgan insoningizga taqdim eting</b>.\n\n"
+            "U <b>ofisimizga kelishi</b> yoki <b>biz bilan bog'lanishi</b> mumkin. Tur paket olayotganda "
+            "<b>vaucher raqamini aytib</b>, <b>$300 gacha chegirmaga</b> ega bo'ladi! ✈️\n\n"
+            "📞 {phones}\n💬 {admin}"
         ),
         "voucher_rejected": (
             "⚠️ Afsuski, to'lovingiz <b>tasdiqlanmadi</b>.\n\n"
@@ -375,6 +382,24 @@ TEXTS = {
             "👇 <b>Kerakli tugmani tanlang:</b>"
         ),
         "reminders_off": "🔕 Eslatmalar o'chirildi. Kerak bo'lsa, pastdagi menyudan foydalaning.",
+        "voucher_restart": (
+            "⚠️ Kechirasiz, ro'yxatdan o'tish jarayoni uzilib qoldi.\n\n"
+            "Iltimos, <b>«🎟 Vaucherni ro'yxatdan o'tkazish»</b> tugmasini bosib, qaytadan boshlang."
+        ),
+        "voucher_gift_pay_info": (
+            "🎁 <b>Sovg'a vaucheri: {code}</b>\n"
+            "👤 Kimga: <b>{name}</b>\n\n"
+            "💳 <b>To'lov summasi: {price} so'm</b>\n\n"
+            "1️⃣ Pastdagi <b>«💳 To'lash»</b> tugmasini bosing — Payme sahifasi ochiladi.\n\n"
+            "2️⃣ Payme sahifasida quyidagilarni yozing:\n"
+            "👤 <b>Ism:</b> {name}\n"
+            "📄 <b>Номер договора:</b> <code>{code}</code>\n"
+            "💰 <b>Summa:</b> {price} so'm\n\n"
+            "3️⃣ To'lovdan keyin <b>chek skrinshotini shu botga</b> yuboring.\n\n"
+            "Chek tekshirilgach, <b>sovg'a vaucheringiz tayyor bo'ladi</b> va sizga xabar keladi ✅"
+        ),
+        "voucher_gift_name_line": "👤 Kimga: <b>{name}</b>\n",
+        "voucher_gift_receipt_received": "✅ Chek qabul qilindi! Tekshirilgach, <b>sovg'a vaucheringiz tayyor bo'ladi</b> — tez orada xabar beramiz 🙌",
     },
     "ru": {
         "choose_language": "🌐 Iltimos, tilni tanlang / Пожалуйста, выберите язык:",
@@ -524,8 +549,11 @@ TEXTS = {
         "voucher_blocked": "⛔️ Слишком много неверных попыток. Пожалуйста, попробуйте <b>через 1 час</b> или напишите менеджеру: {admin}",
         "voucher_api_error": "⚠️ Сейчас не удалось проверить. Попробуйте чуть позже или напишите менеджеру: {admin}",
         "voucher_ok_code": "✅ Ваучер <b>{code}</b> найден!",
-        "voucher_ask_gift_name": "🎁 Кому вы дарите ваучер? Напишите <b>его имя и фамилию</b>:",
-        "voucher_ask_gift_phone": "📱 Напишите <b>номер телефона получателя</b>:\n\n<i>Например: +998 90 123 45 67</i>",
+        "voucher_ask_gift_name": "🎁 <b>Пожалуйста, напишите имя и фамилию человека, которому хотите подарить ваучер:</b>",
+        "voucher_ask_gift_phone": (
+            "📱 <b>Напишите номер телефона получателя подарка или ваш номер:</b>\n\n"
+            "<i>Например: +998 90 123 45 67 — или нажмите кнопку «📱 Отправить номер» ниже</i>"
+        ),
         "voucher_confirm": (
             "📋 <b>Ваши данные:</b>\n\n"
             "🎟 Ваучер: <b>{code}</b>\n"
@@ -560,10 +588,14 @@ TEXTS = {
             "📞 {phones}\n💬 {admin}"
         ),
         "voucher_gift_done": (
-            "🎁 <b>Подарочный ваучер оформлен!</b>\n\n"
+            "🎁 <b>Ваш подарочный ваучер готов!</b>\n\n"
             "🎟 Номер ваучера: <b>{code}</b>\n"
+            "{name_line}"
             "⏳ Действует до: <b>{until}</b>\n\n"
-            "<b>Передайте бумажный ваучер близкому человеку</b> — он придёт к нам в офис с этим ваучером."
+            "💝 Теперь <b>передайте ваучер человеку, которому вы его дарите</b>.\n\n"
+            "Он может <b>прийти к нам в офис</b> или <b>связаться с нами</b>. При покупке турпакета, "
+            "<b>назвав номер ваучера</b>, он получит <b>скидку до $300</b>! ✈️\n\n"
+            "📞 {phones}\n💬 {admin}"
         ),
         "voucher_rejected": (
             "⚠️ К сожалению, ваша оплата <b>не подтверждена</b>.\n\n"
@@ -605,6 +637,24 @@ TEXTS = {
             "👇 <b>Выберите нужную кнопку:</b>"
         ),
         "reminders_off": "🔕 Напоминания отключены. При необходимости воспользуйтесь меню ниже.",
+        "voucher_restart": (
+            "⚠️ Извините, процесс регистрации прервался.\n\n"
+            "Пожалуйста, нажмите <b>«🎟 Регистрация ваучера»</b> и начните заново."
+        ),
+        "voucher_gift_pay_info": (
+            "🎁 <b>Подарочный ваучер: {code}</b>\n"
+            "👤 Кому: <b>{name}</b>\n\n"
+            "💳 <b>Сумма оплаты: {price} сум</b>\n\n"
+            "1️⃣ Нажмите кнопку <b>«💳 Оплатить»</b> — откроется страница Payme.\n\n"
+            "2️⃣ На странице Payme укажите:\n"
+            "👤 <b>Имя:</b> {name}\n"
+            "📄 <b>Номер договора:</b> <code>{code}</code>\n"
+            "💰 <b>Сумма:</b> {price} сум\n\n"
+            "3️⃣ После оплаты отправьте <b>скриншот чека в этот бот</b>.\n\n"
+            "После проверки чека <b>подарочный ваучер будет готов</b>, и вы получите уведомление ✅"
+        ),
+        "voucher_gift_name_line": "👤 Кому: <b>{name}</b>\n",
+        "voucher_gift_receipt_received": "✅ Чек получен! После проверки <b>подарочный ваучер будет готов</b> — скоро сообщим 🙌",
     },
 }
 
@@ -1206,7 +1256,8 @@ def voucher_start_flow(call):
         return
     mode = "register" if call.data == "vch_register" else "gift"
     voucher_state[chat_id] = {"step": "name", "mode": mode, "lang": lang}
-    bot.send_message(chat_id, TEXTS[lang]["voucher_ask_name"], parse_mode="HTML",
+    key = "voucher_ask_gift_name" if mode == "gift" else "voucher_ask_name"
+    bot.send_message(chat_id, TEXTS[lang][key], parse_mode="HTML",
                      reply_markup=voucher_cancel_markup(lang))
 
 
@@ -1243,11 +1294,12 @@ def clean_phone(raw):
     return None
 
 
-def voucher_ask_phone(chat_id, lang):
+def voucher_ask_phone(chat_id, lang, gift=False):
     t = TEXTS[lang]
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True, one_time_keyboard=True)
     markup.add(types.KeyboardButton(t["voucher_share_phone_btn"], request_contact=True))
-    bot.send_message(chat_id, t["voucher_ask_phone"], parse_mode="HTML", reply_markup=markup)
+    key = "voucher_ask_gift_phone" if gift else "voucher_ask_phone"
+    bot.send_message(chat_id, t[key], parse_mode="HTML", reply_markup=markup)
 
 
 def voucher_check_code(chat_id, state, user_id, digits):
@@ -1318,8 +1370,10 @@ def voucher_handle_input(message, phone_from_contact=None):
             bot.send_message(chat_id, t["voucher_ask_name"], parse_mode="HTML")
             return
         state["name"] = text
+        if state["mode"] == "gift":
+            state["gift_name"] = text
         state["step"] = "phone"
-        voucher_ask_phone(chat_id, lang)
+        voucher_ask_phone(chat_id, lang, gift=state["mode"] == "gift")
 
     elif step == "phone":
         phone = clean_phone(phone_from_contact or text)
@@ -1327,6 +1381,8 @@ def voucher_handle_input(message, phone_from_contact=None):
             bot.send_message(chat_id, t["voucher_bad_phone"], parse_mode="HTML")
             return
         state["phone"] = phone
+        if state["mode"] == "gift":
+            state["gift_phone"] = phone
         state["step"] = "code"
         bot.send_message(chat_id, voucher_fmt(lang, "voucher_ask_code"), parse_mode="HTML",
                          reply_markup=get_main_reply_keyboard(lang))
@@ -1345,8 +1401,8 @@ def voucher_handle_input(message, phone_from_contact=None):
         if not voucher_check_code(chat_id, state, message.from_user.id, digits):
             return
         if state["mode"] == "gift":
-            state["step"] = "gift_name"
-            bot.send_message(chat_id, t["voucher_ask_gift_name"], parse_mode="HTML")
+            state["price"] = VOUCHER_GIFT_PRICE
+            voucher_send_payment(chat_id, state)
         else:
             voucher_send_confirm(chat_id, state)
 
@@ -1359,7 +1415,7 @@ def voucher_handle_input(message, phone_from_contact=None):
         bot.send_message(chat_id, t["voucher_ask_gift_phone"], parse_mode="HTML")
 
     elif step == "gift_phone":
-        phone = clean_phone(text)
+        phone = clean_phone(phone_from_contact or text)
         if not phone:
             bot.send_message(chat_id, t["voucher_bad_phone"], parse_mode="HTML")
             return
@@ -1381,13 +1437,18 @@ def voucher_agree(call):
     bot.answer_callback_query(call.id)
     if not state or state.get("step") != "confirm":
         return
+    voucher_send_payment(chat_id, state)
+
+
+def voucher_send_payment(chat_id, state):
     lang = state["lang"]
     t = TEXTS[lang]
     state["step"] = "receipt"
     markup = types.InlineKeyboardMarkup(row_width=1)
     markup.add(types.InlineKeyboardButton(t["voucher_pay_btn"], url=PAYMENT_LINK))
     markup.add(types.InlineKeyboardButton(t["voucher_cancel_btn"], callback_data="vch_cancel"))
-    bot.send_message(chat_id, voucher_fmt(lang, "voucher_pay_info", price=state["price"],
+    key = "voucher_gift_pay_info" if state["mode"] == "gift" else "voucher_pay_info"
+    bot.send_message(chat_id, voucher_fmt(lang, key, price=state["price"],
                                           name=state["name"], code=state["code"]),
                      parse_mode="HTML", reply_markup=markup)
 
@@ -1400,12 +1461,10 @@ def voucher_admin_card(state, user, title):
         f"{title}\n\n"
         f"🎟 Vaucher: <b>{state.get('code')}</b>\n"
         f"📅 Turi: <b>{kind_text}</b>\n\n"
-        f"👤 <b>{state.get('name')}</b>\n"
+        f"{'🎁 Kimga' if state.get('mode') == 'gift' else '👤'} <b>{state.get('name')}</b>\n"
         f"📱 {state.get('phone')}\n"
-        f"💬 {username_part} (id: <code>{user.id}</code>)"
+        f"💬 {'Yuborgan: ' if state.get('mode') == 'gift' else ''}{username_part} (id: <code>{user.id}</code>)"
     )
-    if state.get("mode") == "gift":
-        text += f"\n\n🎁 Kimga: <b>{state.get('gift_name')}</b>\n📱 {state.get('gift_phone')}"
     return text
 
 
@@ -1463,7 +1522,8 @@ def voucher_receipt(message):
     card = voucher_admin_card(state, user, "💳 <b>VAUCHER TO'LOVI — chekni tekshiring</b>")
     card += f"\n\n💰 Summa: <b>{state.get('price')} so'm</b>"
     notify_voucher_admins(card, markup, photo_id=photo_id, document_id=document_id)
-    bot.send_message(chat_id, TEXTS[lang]["voucher_receipt_received"], parse_mode="HTML",
+    rkey = "voucher_gift_receipt_received" if state["mode"] == "gift" else "voucher_receipt_received"
+    bot.send_message(chat_id, TEXTS[lang][rkey], parse_mode="HTML",
                      reply_markup=get_main_reply_keyboard(lang))
 
 
@@ -1490,9 +1550,11 @@ def voucher_admin_decision(call):
             bot.answer_callback_query(call.id, f"Bajarilmadi: {status}. Jadvalni tekshiring.", show_alert=True)
             return
         key = "voucher_gift_done" if mode == "g" else "voucher_activated"
+        st = voucher_state.get(user_chat_id) or {}
+        name_line = voucher_fmt(lang, "voucher_gift_name_line", name=st["name"]) if st.get("name") else ""
         try:
             send_sticker_safe(user_chat_id, "thanks_for_choosing")
-            bot.send_message(user_chat_id, voucher_fmt(lang, key, code=code, until=until_str),
+            bot.send_message(user_chat_id, voucher_fmt(lang, key, code=code, until=until_str, name_line=name_line),
                              parse_mode="HTML", reply_markup=get_main_reply_keyboard(lang))
         except Exception as e:
             print(f"Mijozga vaucher xabarini yuborishda xatolik: {e}")
@@ -1523,7 +1585,7 @@ def voucher_admin_decision(call):
 
 
 @bot.message_handler(content_types=["contact"],
-                     func=lambda m: voucher_state.get(m.chat.id, {}).get("step") == "phone")
+                     func=lambda m: voucher_state.get(m.chat.id, {}).get("step") in ("phone", "gift_phone"))
 def voucher_contact(message):
     voucher_handle_input(message, phone_from_contact=message.contact.phone_number)
 
@@ -1583,6 +1645,13 @@ def handle_text(message):
     # 1.5) Vaucher rasmiylashtirish jarayonida bo'lsa
     if chat_id in voucher_state and voucher_state[chat_id].get("step") != "waiting_admin":
         voucher_handle_input(message)
+        return
+
+    # 1.6) Vaucher raqamiga o'xshash xabar keldi, lekin jarayon yo'q (masalan, bot qayta ishga tushgan)
+    stripped = text.strip().upper().replace(VOUCHER_PREFIX, "")
+    if chat_id not in awaiting_complaint and len(stripped) == 3 and stripped.isdigit():
+        bot.send_message(chat_id, TEXTS[lang]["voucher_restart"], parse_mode="HTML",
+                         reply_markup=get_main_reply_keyboard(lang))
         return
 
     # 2) Taklif/shikoyat matnini kutayotgan bo'lsak - shu xabarni yo'naltiramiz
