@@ -81,7 +81,7 @@ VOUCHER_GIFT_PRICE = "300 000"         # so'm — sovg'a qilish (qaytadan ro'yxa
 VOUCHER_MAX_WRONG = 5              # shuncha marta noto'g'ri raqam kiritilsa...
 VOUCHER_BLOCK_SECONDS = 60 * 60    # ...shuncha vaqtga bloklanadi (1 soat)
 # Vaucher arizalari va to'lov cheklari keladigan adminlar (Telegram ID)
-VOUCHER_ADMIN_IDS = [5103323070, 8116205117]
+VOUCHER_ADMIN_IDS = [5103323070]
 # Google Sheets "Vaucherlar TN7" jadvaliga ulangan Apps Script manzili va maxfiy kalit
 VOUCHER_API_URL = os.environ.get(
     "VOUCHER_API_URL",
@@ -238,43 +238,40 @@ TEXTS = {
         "complaint_prompt": "📝 Fikringiz biz uchun muhim! Taklif yoki shikoyatingizni shu yerga yozing — albatta ko'rib chiqamiz.",
         "complaint_thanks": "✅ Rahmat! Xabaringiz qabul qilindi, tez orada ko'rib chiqamiz.",
         # ---------- VAUCHER ----------
-        "menu_voucher": "🎁 Tez Natija 7 vaucheri",
+        "menu_voucher": "🎟 Vaucherni ro'yxatdan o'tkazish",
         "menu_start": "🚀 Start",
         "greeting": (
-            "Assalomu alaykum! 👋\n\n"
-            "🦅 <b>Delta Tour</b> rasmiy botiga xush kelibsiz!\n\n"
-            "Bu yerda siz:\n"
-            "🎁 <b>«Tez Natija 7» vaucheringizni</b> ro'yxatdan o'tkazishingiz,\n"
-            "💎 <b>Premium kanalga</b> obuna bo'lishingiz,\n"
-            "💬 <b>menejer bilan</b> bog'lanishingiz mumkin.\n\n"
+            "🦅 <b>DELTA TOUR PREMIUM</b>\n\n"
+            "Assalomu alaykum, hurmatli turist!\n\n"
+            "Delta Tour Premium'ga xush kelibsiz.\n\n"
+            "Har bir sayohat — bizning tajribamiz, sizning ishonchingiz bilan boshlanadi.\n\n"
+            "👥 10 000+ mijozimiz allaqachon unutilmas sayohatga chiqdi, shundan 500+ "
+            "mijozimiz shengen vizasini muvaffaqiyatli qo'lga kiritdi ✅\n\n"
             "👇 <b>Pastdagi menyudan kerakli bo'limni tanlang</b>"
         ),
         "mgr_location_btn": "📍 Manzil",
         "mgr_about_btn": "🏢 Biz haqimizda",
         "mgr_license_btn": "📜 Litsenziya",
         "mgr_complaint_btn": "📝 Taklif va shikoyatlar",
-        "voucher_intro": (
-            "🎁 <b>«TEZ NATIJA 7» VAUCHERI</b>\n\n"
-            "Sizga berilgan vaucherni <b>{months} oy davomida</b> ishlatish uchun uni "
-            "<b>ro'yxatdan o'tkazing</b>.\n\n"
-            "Vaucherni <b>yaqiningizga sovg'a qilishingiz</b> ham mumkin.\n\n"
-            "📄 Avval <b>vaucher shartlari</b> bilan tanishib chiqing 👇"
-        ),
-        "voucher_terms_btn": "📄 Vaucher shartlari",
         "voucher_terms": (
-            "🎁 <b>DELTA TOUR VAUCHERI — $300</b>\n"
-            "<i>«Tez Natija 7» ishtirokchilari uchun maxsus</i>\n\n"
+            "🎁 <b>«TEZ NATIJA 7» VAUCHERI — $300</b>\n\n"
+            "Tabriklaymiz! 🎉 Siz <b>«Tez Natija 7»</b> ishtirokchisi sifatida <b>$300 lik sayohat vaucheriga</b> ega bo'ldingiz.\n\n"
+            "✈️ Vaucheringiz <b>6 oy davomida kuchda qolishini</b> xohlaysizmi yoki uni <b>yaqiningizga sovg'a qilmoqchimisiz</b>? "
+            "Unda <b>hoziroq faollashtiring!</b>\n"
+            "💳 Faollashtirish narxi — atigi <b>{act_price} so'm</b>.\n\n"
             "📌 <b>VAUCHER SHARTLARI:</b>\n\n"
-            "1️⃣ <b>$2500 va undan yuqori</b> tur paket olsangiz — vaucher <b>to'liq $300</b> ga ishlatiladi.\n\n"
-            "2️⃣ <b>$2500 dan kam</b> tur paketda — vaucherning <b>yarmi, ya'ni $150</b> ishlatiladi.\n\n"
-            "3️⃣ Vaucher <b>bir marta</b> ishlatiladi — <b>o'zingiz yoki oila a'zongiz</b> uchun ishlata olasiz.\n\n"
-            "4️⃣ <b>{free_days} kun ichida</b> tur paket olsangiz — <b>ro'yxatdan o'tkazish shart emas</b> ✅\n\n"
-            "5️⃣ <b>{months} oy ichida</b> ishlatmoqchi bo'lsangiz — vaucherni <b>ro'yxatdan o'tkazing</b>, narxi <b>{act_price} so'm</b>.\n\n"
-            "6️⃣ Vaucherni <b>sovg'a qilishingiz</b> mumkin — bunda u <b>qaytadan ro'yxatdan o'tkaziladi</b>, narxi <b>{gift_price} so'm</b>.\n\n"
-            "7️⃣ Vaucher <b>naqd pulga almashtirilmaydi</b>.\n\n"
-            "👇 Ro'yxatdan o'tkazish yoki sovg'a qilish uchun tugmani tanlang:"
+            "1️⃣ Faollashtirilgan vaucher <b>6 oy davomida</b> amal qiladi.\n"
+            "2️⃣ Vaucherdan <b>bir marta, o'zingiz uchun</b> foydalanasiz.\n"
+            "3️⃣ <b>Sovg'a qilish</b> — qayta rasmiylashtirish narxi <b>300 000 so'm</b>.\n"
+            "4️⃣ <b>5 kun ichida</b> tur sotib olsangiz — faollashtirish <b>shart emas</b> ✅\n"
+            "5️⃣ <b>$2500 va undan yuqori</b> tur paketda — <b>to'liq $300</b> ishlatiladi.\n"
+            "6️⃣ <b>$2500 dan arzon</b> tur paketda — <b>$150</b> ishlatiladi.\n"
+            "7️⃣ Vaucher <b>naqd pulga almashtirilmaydi</b>." "\n\n"
+            "⏳ <b>{act_price} so'm</b> to'lab, <b>$300 lik imkoniyatingizni</b> 6 oyga saqlab qoling — "
+            "sayohatni o'zingizga qulay vaqtda rejalashtirasiz!\n\n"
+            "👇 <b>«✅ Faollashtirish»</b> tugmasini bosing"
         ),
-        "voucher_register_btn": "✅ Ro'yxatdan o'tkazish — {act_price} so'm",
+        "voucher_register_btn": "✅ Faollashtirish — {act_price} so'm",
         "voucher_gift_btn": "🎁 Sovg'a qilish — {gift_price} so'm",
         "voucher_ask_name": "✍️ <b>Iltimos, ism va familiyangizni yozing:</b>",
         "voucher_ask_phone": "📱 Endi <b>telefon raqamingizni</b> yuboring — pastdagi <b>«📱 Raqamni yuborish»</b> tugmasini bosing:",
@@ -299,14 +296,14 @@ TEXTS = {
         "voucher_ask_gift_name": "🎁 Vaucherni kimga sovg'a qilasiz? <b>Uning ism va familiyasini</b> yozing:",
         "voucher_ask_gift_phone": "📱 <b>Sovg'a oluvchining telefon raqamini</b> yozing:\n\n<i>Masalan: +998 90 123 45 67</i>",
         "voucher_confirm": (
-            "📋 <b>Ma'lumotlaringizni tekshiring:</b>\n\n"
+            "📋 <b>Ma'lumotlaringiz:</b>\n\n"
             "🎟 Vaucher: <b>{code}</b>\n"
             "👤 Ism-familiya: <b>{name}</b>\n"
             "📱 Telefon: <b>{phone}</b>\n"
             "{gift_part}"
             "💰 To'lov: <b>{price} so'm</b>\n"
-            "⏳ Amal qilish muddati: <b>{months} oy</b>\n\n"
-            "❓ <b>Vaucher shartlari bilan tanishib chiqdingizmi?</b>"
+            "⏳ Muddat: <b>{months} oy</b>\n\n"
+            "❓ <b>{months} oylik vaucher shartlari bilan tanishib chiqdingizmi?</b>"
         ),
         "voucher_gift_part": "🎁 Kimga: <b>{gift_name}</b> ({gift_phone})\n",
         "voucher_agree_btn": "✅ Ha, tanishdim va roziman",
@@ -322,9 +319,9 @@ TEXTS = {
             "Chek tekshirilgach, vaucheringiz <b>ro'yxatdan o'tkaziladi</b> va sizga xabar keladi ✅"
         ),
         "voucher_wait_receipt": "📸 To'lov chekining <b>skrinshotini (rasm)</b> shu yerga yuboring.",
-        "voucher_receipt_received": "✅ Chek qabul qilindi! Tekshirilgach, vaucheringiz ro'yxatdan o'tkaziladi — <b>tez orada xabar beramiz</b> 🙌",
+        "voucher_receipt_received": "✅ Chek qabul qilindi! Tekshirilgach, vaucheringiz faollashtiriladi — <b>tez orada xabar beramiz</b> 🙌",
         "voucher_activated": (
-            "🎉 <b>Vaucheringiz ro'yxatdan o'tkazildi!</b>\n\n"
+            "🎉 <b>Vaucheringiz faollashtirildi!</b>\n\n"
             "🎟 Vaucher raqami: <b>{code}</b>\n"
             "⏳ Amal qiladi: <b>{until}</b> gacha\n\n"
             "Tur tanlash uchun menejerimizga yozing yoki qo'ng'iroq qiling. "
@@ -343,6 +340,28 @@ TEXTS = {
         ),
         "voucher_cancel_btn": "❌ Bekor qilish",
         "voucher_cancelled": "Vaucher rasmiylashtirish bekor qilindi.",
+        "premium_intro": (
+            "💎 <b>DELTA TOUR PREMIUM KANALI</b>\n\n"
+            "Bu kanalda sizni nimalar kutmoqda:\n\n"
+            "💎 Eksklyuziv, hamyonbop narxlardagi turlar\n"
+            "💰 Har bir turda kafolatlangan tejamkorlik — 100$dan minglab dollargacha\n"
+            "🛂 Shengen viza xizmatlarida <b>70% chegirma</b> va professional yordam\n"
+            "🎁 Har bir tarifda sizni kutayotgan noyob sovg'alar\n\n"
+            "Hoziroq obuna bo'lib, birinchilardan bo'lib ushbu imkoniyatlarga ega bo'ling.\n\n"
+            "⏳ Joylar cheklangan — o'zingizga mos tarifni tanlang 👇"
+        ),
+        "voucher_terms_only": (
+            "📌 <b>VAUCHER SHARTLARI:</b>\n\n"
+            "1️⃣ Faollashtirilgan vaucher <b>6 oy davomida</b> amal qiladi.\n"
+            "2️⃣ Vaucherdan <b>bir marta, o'zingiz uchun</b> foydalanasiz.\n"
+            "3️⃣ <b>Sovg'a qilish</b> — qayta rasmiylashtirish narxi <b>300 000 so'm</b>.\n"
+            "4️⃣ <b>5 kun ichida</b> tur sotib olsangiz — faollashtirish <b>shart emas</b> ✅\n"
+            "5️⃣ <b>$2500 va undan yuqori</b> tur paketda — <b>to'liq $300</b> ishlatiladi.\n"
+            "6️⃣ <b>$2500 dan arzon</b> tur paketda — <b>$150</b> ishlatiladi.\n"
+            "7️⃣ Vaucher <b>naqd pulga almashtirilmaydi</b>." "\n\n"
+            "❓ <b>Shartlar bilan tanishib chiqdingizmi?</b>"
+        ),
+        "voucher_pay_btn": "💳 To'lash (Payme)",
     },
     "ru": {
         "choose_language": "🌐 Iltimos, tilni tanlang / Пожалуйста, выберите язык:",
@@ -436,43 +455,40 @@ TEXTS = {
         "complaint_prompt": "📝 Ваше мнение важно для нас! Напишите ваше предложение или жалобу — мы обязательно рассмотрим её.",
         "complaint_thanks": "✅ Спасибо! Ваше сообщение принято, мы скоро его рассмотрим.",
         # ---------- ВАУЧЕР ----------
-        "menu_voucher": "🎁 Ваучер Тез Натижа 7",
+        "menu_voucher": "🎟 Регистрация ваучера",
         "menu_start": "🚀 Старт",
         "greeting": (
-            "Здравствуйте! 👋\n\n"
-            "🦅 Добро пожаловать в официальный бот <b>Delta Tour</b>!\n\n"
-            "Здесь вы можете:\n"
-            "🎁 зарегистрировать <b>ваучер «Тез Натижа 7»</b>,\n"
-            "💎 оформить подписку на <b>Премиум канал</b>,\n"
-            "💬 связаться <b>с менеджером</b>.\n\n"
+            "🦅 <b>DELTA TOUR PREMIUM</b>\n\n"
+            "Здравствуйте, уважаемый турист!\n\n"
+            "Добро пожаловать в Delta Tour Premium.\n\n"
+            "Каждое путешествие начинается с нашего опыта и вашего доверия.\n\n"
+            "👥 Более 10 000 наших клиентов уже отправились в незабываемое путешествие, "
+            "из них 500+ клиентов успешно получили шенгенскую визу ✅\n\n"
             "👇 <b>Выберите нужный раздел в меню ниже</b>"
         ),
         "mgr_location_btn": "📍 Адрес",
         "mgr_about_btn": "🏢 О нас",
         "mgr_license_btn": "📜 Лицензия",
         "mgr_complaint_btn": "📝 Предложения и жалобы",
-        "voucher_intro": (
-            "🎁 <b>ВАУЧЕР «ТЕЗ НАТИЖА 7»</b>\n\n"
-            "Чтобы использовать выданный вам ваучер <b>в течение {months} месяцев</b>, "
-            "<b>зарегистрируйте его</b>.\n\n"
-            "Ваучер также можно <b>подарить близкому человеку</b>.\n\n"
-            "📄 Сначала ознакомьтесь с <b>условиями ваучера</b> 👇"
-        ),
-        "voucher_terms_btn": "📄 Условия ваучера",
         "voucher_terms": (
-            "🎁 <b>ВАУЧЕР DELTA TOUR — $300</b>\n"
-            "<i>Специально для участников «Тез Натижа 7»</i>\n\n"
+            "🎁 <b>ВАУЧЕР «ТЕЗ НАТИЖА 7» — $300</b>\n\n"
+            "Поздравляем! 🎉 Как участник <b>«Тез Натижа 7»</b>, вы получили <b>туристический ваучер на $300</b>.\n\n"
+            "✈️ Хотите, чтобы ваучер <b>действовал 6 месяцев</b>, или хотите <b>подарить его близкому</b>? "
+            "Тогда <b>активируйте его прямо сейчас!</b>\n"
+            "💳 Стоимость активации — всего <b>{act_price} сум</b>.\n\n"
             "📌 <b>УСЛОВИЯ ВАУЧЕРА:</b>\n\n"
-            "1️⃣ При покупке турпакета <b>от $2500</b> — ваучер действует <b>в полном объёме $300</b>.\n\n"
-            "2️⃣ На турпакет <b>дешевле $2500</b> — используется <b>половина ваучера, то есть $150</b>.\n\n"
-            "3️⃣ Ваучер используется <b>один раз</b> — <b>для себя или члена семьи</b>.\n\n"
-            "4️⃣ При покупке тура <b>в течение {free_days} дней</b> — <b>регистрация не нужна</b> ✅\n\n"
-            "5️⃣ Для использования <b>в течение {months} месяцев</b> — <b>зарегистрируйте ваучер</b>, стоимость <b>{act_price} сум</b>.\n\n"
-            "6️⃣ Ваучер можно <b>подарить</b> — при этом он <b>переоформляется заново</b>, стоимость <b>{gift_price} сум</b>.\n\n"
-            "7️⃣ Ваучер <b>не обменивается на деньги</b>.\n\n"
-            "👇 Выберите кнопку для регистрации или подарка:"
+            "1️⃣ Активированный ваучер действует <b>6 месяцев</b>.\n"
+            "2️⃣ Ваучер можно использовать <b>один раз, для себя</b>.\n"
+            "3️⃣ <b>Подарить</b> — переоформление стоит <b>300 000 сум</b>.\n"
+            "4️⃣ Если купите тур <b>в течение 5 дней</b> — активация <b>не нужна</b> ✅\n"
+            "5️⃣ На турпакет <b>от $2500</b> — ваучер действует <b>полностью, $300</b>.\n"
+            "6️⃣ На турпакет <b>дешевле $2500</b> — действует <b>$150</b>.\n"
+            "7️⃣ Ваучер <b>не обменивается на деньги</b>." "\n\n"
+            "⏳ Оплатите <b>{act_price} сум</b> и сохраните <b>возможность на $300</b> на 6 месяцев — "
+            "планируйте поездку в удобное для вас время!\n\n"
+            "👇 Нажмите кнопку <b>«✅ Активировать»</b>"
         ),
-        "voucher_register_btn": "✅ Зарегистрировать — {act_price} сум",
+        "voucher_register_btn": "✅ Активировать — {act_price} сум",
         "voucher_gift_btn": "🎁 Подарить — {gift_price} сум",
         "voucher_ask_name": "✍️ <b>Пожалуйста, напишите ваши имя и фамилию:</b>",
         "voucher_ask_phone": "📱 Теперь отправьте <b>ваш номер телефона</b> — нажмите кнопку <b>«📱 Отправить номер»</b> ниже:",
@@ -497,14 +513,14 @@ TEXTS = {
         "voucher_ask_gift_name": "🎁 Кому вы дарите ваучер? Напишите <b>его имя и фамилию</b>:",
         "voucher_ask_gift_phone": "📱 Напишите <b>номер телефона получателя</b>:\n\n<i>Например: +998 90 123 45 67</i>",
         "voucher_confirm": (
-            "📋 <b>Проверьте ваши данные:</b>\n\n"
+            "📋 <b>Ваши данные:</b>\n\n"
             "🎟 Ваучер: <b>{code}</b>\n"
             "👤 Имя и фамилия: <b>{name}</b>\n"
             "📱 Телефон: <b>{phone}</b>\n"
             "{gift_part}"
             "💰 Оплата: <b>{price} сум</b>\n"
-            "⏳ Срок действия: <b>{months} месяцев</b>\n\n"
-            "❓ <b>Вы ознакомились с условиями ваучера?</b>"
+            "⏳ Срок: <b>{months} месяцев</b>\n\n"
+            "❓ <b>Вы ознакомились с условиями ваучера на {months} месяцев?</b>"
         ),
         "voucher_gift_part": "🎁 Кому: <b>{gift_name}</b> ({gift_phone})\n",
         "voucher_agree_btn": "✅ Да, ознакомился и согласен",
@@ -520,9 +536,9 @@ TEXTS = {
             "После проверки чека ваучер будет <b>зарегистрирован</b>, и вы получите уведомление ✅"
         ),
         "voucher_wait_receipt": "📸 Отправьте сюда <b>скриншот (фото)</b> чека об оплате.",
-        "voucher_receipt_received": "✅ Чек получен! После проверки ваучер будет зарегистрирован — <b>скоро сообщим</b> 🙌",
+        "voucher_receipt_received": "✅ Чек получен! После проверки ваучер будет активирован — <b>скоро сообщим</b> 🙌",
         "voucher_activated": (
-            "🎉 <b>Ваш ваучер зарегистрирован!</b>\n\n"
+            "🎉 <b>Ваш ваучер активирован!</b>\n\n"
             "🎟 Номер ваучера: <b>{code}</b>\n"
             "⏳ Действует до: <b>{until}</b>\n\n"
             "Для выбора тура напишите или позвоните нашему менеджеру. "
@@ -541,6 +557,28 @@ TEXTS = {
         ),
         "voucher_cancel_btn": "❌ Отмена",
         "voucher_cancelled": "Оформление ваучера отменено.",
+        "premium_intro": (
+            "💎 <b>ПРЕМИУМ КАНАЛ DELTA TOUR</b>\n\n"
+            "Что вас ждёт в этом канале:\n\n"
+            "💎 Эксклюзивные туры по доступным ценам\n"
+            "💰 Гарантированная экономия в каждом туре — от 100$ до нескольких тысяч долларов\n"
+            "🛂 Скидка <b>70%</b> на услуги шенгенской визы и профессиональная помощь\n"
+            "🎁 Уникальные подарки в каждом тарифе\n\n"
+            "Подпишитесь прямо сейчас и одним из первых получите эти возможности.\n\n"
+            "⏳ Места ограничены — выберите подходящий тариф 👇"
+        ),
+        "voucher_terms_only": (
+            "📌 <b>УСЛОВИЯ ВАУЧЕРА:</b>\n\n"
+            "1️⃣ Активированный ваучер действует <b>6 месяцев</b>.\n"
+            "2️⃣ Ваучер можно использовать <b>один раз, для себя</b>.\n"
+            "3️⃣ <b>Подарить</b> — переоформление стоит <b>300 000 сум</b>.\n"
+            "4️⃣ Если купите тур <b>в течение 5 дней</b> — активация <b>не нужна</b> ✅\n"
+            "5️⃣ На турпакет <b>от $2500</b> — ваучер действует <b>полностью, $300</b>.\n"
+            "6️⃣ На турпакет <b>дешевле $2500</b> — действует <b>$150</b>.\n"
+            "7️⃣ Ваучер <b>не обменивается на деньги</b>." "\n\n"
+            "❓ <b>Вы ознакомились с условиями?</b>"
+        ),
+        "voucher_pay_btn": "💳 Оплатить (Payme)",
     },
 }
 
@@ -677,9 +715,8 @@ class RawKeyboard(types.JsonSerializable):
 def get_main_reply_keyboard(lang):
     t = TEXTS[lang]
     rows = [
-        [{"text": t["menu_start"], "style": "primary"}],          # ko'k Start tugmasi
-        [{"text": t["menu_voucher"]}, {"text": t["menu_tariffs"]}],
-        [{"text": t["menu_manager"]}],
+        [{"text": t["menu_voucher"]}],
+        [{"text": t["menu_tariffs"]}, {"text": t["menu_manager"]}],
         [{"text": t["menu_free_channel"]}, {"text": t["menu_premium_channel"]}],
     ]
     return RawKeyboard({"keyboard": rows, "resize_keyboard": True})
@@ -727,7 +764,7 @@ def send_premium_intro(chat_id, lang):
             )
         )
     markup.add(types.InlineKeyboardButton(t["all_info_btn"], callback_data="all_info"))
-    bot.send_message(chat_id, t["welcome"], parse_mode="HTML", reply_markup=markup)
+    bot.send_message(chat_id, t["premium_intro"], parse_mode="HTML", reply_markup=markup)
 
 
 # ==========================================
@@ -1069,11 +1106,8 @@ def voucher_add_wrong(chat_id):
     return max(left, 0)
 
 
-def voucher_action_markup(lang, with_terms=False):
-    t = TEXTS[lang]
+def voucher_action_markup(lang):
     markup = types.InlineKeyboardMarkup(row_width=1)
-    if with_terms:
-        markup.add(types.InlineKeyboardButton(t["voucher_terms_btn"], callback_data="vch_terms"))
     markup.add(types.InlineKeyboardButton(voucher_fmt(lang, "voucher_register_btn"), callback_data="vch_register"))
     markup.add(types.InlineKeyboardButton(voucher_fmt(lang, "voucher_gift_btn"), callback_data="vch_gift"))
     return markup
@@ -1083,15 +1117,6 @@ def send_voucher_terms(chat_id, lang):
     """Vaucher bo'limi: qisqa tushuntirish + Shartlar / Ro'yxatdan o'tkazish / Sovg'a tugmalari."""
     if voucher_state.get(chat_id, {}).get("step") != "waiting_admin":
         voucher_state.pop(chat_id, None)
-    bot.send_message(chat_id, voucher_fmt(lang, "voucher_intro"), parse_mode="HTML",
-                     reply_markup=voucher_action_markup(lang, with_terms=True))
-
-
-@bot.callback_query_handler(func=lambda call: call.data == "vch_terms")
-def voucher_terms_full(call):
-    chat_id = call.message.chat.id
-    lang = get_lang(chat_id) or DEFAULT_LANG
-    bot.answer_callback_query(call.id)
     bot.send_message(chat_id, voucher_fmt(lang, "voucher_terms"), parse_mode="HTML",
                      reply_markup=voucher_action_markup(lang))
 
@@ -1126,10 +1151,12 @@ def voucher_show_terms_again(call):
     chat_id = call.message.chat.id
     lang = get_lang(chat_id) or DEFAULT_LANG
     bot.answer_callback_query(call.id)
-    bot.send_message(chat_id, voucher_fmt(lang, "voucher_terms").rsplit("\n\n", 1)[0], parse_mode="HTML")
-    state = voucher_state.get(chat_id)
-    if state and state.get("step") == "confirm":
-        voucher_send_confirm(chat_id, state)   # tasdiqlash tugmalari yana pastda chiqadi
+    t = TEXTS[lang]
+    # Shartlar va "Ha, roziman" tugmasi bitta xabarda — tugmalar shartlarning tagida turadi
+    markup = types.InlineKeyboardMarkup(row_width=1)
+    markup.add(types.InlineKeyboardButton(t["voucher_agree_btn"], callback_data="vch_agree"))
+    markup.add(types.InlineKeyboardButton(t["voucher_cancel_btn"], callback_data="vch_cancel"))
+    bot.send_message(chat_id, voucher_fmt(lang, "voucher_terms_only"), parse_mode="HTML", reply_markup=markup)
 
 
 def clean_phone(raw):
@@ -1283,7 +1310,7 @@ def voucher_agree(call):
     t = TEXTS[lang]
     state["step"] = "receipt"
     markup = types.InlineKeyboardMarkup(row_width=1)
-    markup.add(types.InlineKeyboardButton(t["pay_btn"], url=PAYMENT_LINK))
+    markup.add(types.InlineKeyboardButton(t["voucher_pay_btn"], url=PAYMENT_LINK))
     markup.add(types.InlineKeyboardButton(t["voucher_cancel_btn"], callback_data="vch_cancel"))
     bot.send_message(chat_id, voucher_fmt(lang, "voucher_pay_info", price=state["price"],
                                           name=state["name"], code=state["code"]),
@@ -1610,7 +1637,18 @@ def home():
     return "Delta Tour Premium bot ishlamoqda!"
 
 
+def setup_menu_button():
+    """Xabar yozish joyidagi ko'k «Menu» tugmasi: /start buyrug'i."""
+    try:
+        bot.set_my_commands([types.BotCommand("start", "Botni ishga tushirish")])
+        bot.set_my_commands([types.BotCommand("start", "Запустить бота")], language_code="ru")
+        bot.set_chat_menu_button(menu_button=types.MenuButtonCommands("commands"))
+    except Exception as e:
+        print(f"Menu tugmasini sozlashda xatolik: {e}")
+
+
 def run_bot():
+    setup_menu_button()
     print("Bot ishga tushdi...")
     bot.infinity_polling()
 
