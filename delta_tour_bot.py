@@ -832,7 +832,7 @@ def send_main_menu(chat_id, lang):
 
 def send_premium_intro(chat_id, lang, user=None):
     """"Obuna bo'lish" bo'limi: Premium kanal haqida va tariflar."""
-    remind_add(chat_id, lang, "obuna", user)
+    remind_add(chat_id, lang, "obuna", user, "Obuna bo'limini ochdi")
     t = TEXTS[lang]
     markup = types.InlineKeyboardMarkup(row_width=1)
     for key, tariff in TARIFFS[lang].items():
@@ -969,7 +969,7 @@ def show_tariff(call):
     user_id = call.from_user.id
 
     pending_users[user_id] = {"tariff": key, "confirmed": False, "lang": lang}
-    remind_add(call.message.chat.id, lang, "obuna", call.from_user)
+    remind_add(call.message.chat.id, lang, "obuna", call.from_user, f"Tarif tanladi: {tariff['name']}")
 
     text = t["tariff_detail"].format(
         name=tariff["name"], period=tariff["period"], price=tariff["price"],
@@ -999,7 +999,7 @@ def paid_confirmation(call):
 
     if user.id in pending_users:
         pending_users[user.id]["confirmed"] = True
-    remind_stop(call.message.chat.id, "obuna", "Bajarildi")
+    remind_stop(call.message.chat.id, "obuna", "Bajarildi", f"«To'lov qildim» bosdi: {tariff_name}")
 
     send_sticker_safe(call.message.chat.id, "thanks_for_choosing")
 
@@ -1120,24 +1120,48 @@ def back_to_menu(call):
 # eslatmalarni Apps Script o'zi yuboradi (Render qayta ishga tushsa ham yo'qolmaydi).
 # ==========================================
 
+import queue as _queue
+_api_queue = _queue.Queue()
+
+
+def _api_worker():
+    # Bitta navbat — LIDLAR'ga yozuvlar aynan bosilgan tartibda boradi
+    while True:
+        action, data = _api_queue.get()
+        try:
+            voucher_api(action, **data)
+        except Exception as e:
+            print(f"Fon so'rovida xatolik ({action}): {e}")
+
+
+threading.Thread(target=_api_worker, daemon=True).start()
+
+
 def _api_background(action, **data):
-    threading.Thread(target=voucher_api, args=(action,), kwargs=data, daemon=True).start()
+    _api_queue.put((action, data))
 
 
-def remind_add(chat_id, lang, turi, user=None):
-    """Mijoz bo'limga kirdi — eslatma ro'yxatiga qo'shamiz (har turga bir marta)."""
-    if chat_id in VOUCHER_ADMIN_IDS:
-        return
-    name = ""
-    if user is not None:
-        name = " ".join(x for x in [getattr(user, "first_name", ""), getattr(user, "last_name", "")] if x)
-        if getattr(user, "username", None):
-            name += f" (@{user.username})"
-    _api_background("remind_add", chatId=str(chat_id), lang=lang, turi=turi, name=name)
+def tg_name(user):
+    if user is None:
+        return ""
+    name = " ".join(x for x in [getattr(user, "first_name", ""), getattr(user, "last_name", "")] if x)
+    if getattr(user, "username", None):
+        name += f" (@{user.username})"
+    return name
 
 
-def remind_stop(chat_id, turi, reason):
-    _api_background("remind_stop", chatId=str(chat_id), turi=turi, reason=reason)
+def remind_add(chat_id, lang, turi, user=None, bosqich=""):
+    """Mijoz bo'limga kirdi — LIDLAR bazasiga yozamiz va eslatma ro'yxatiga qo'shamiz."""
+    _api_background("remind_add", chatId=str(chat_id), lang=lang, turi=turi, tg=tg_name(user), bosqich=bosqich)
+
+
+def lead(chat_id, turi, **fields):
+    """LIDLAR bazasidagi qatorni yangilaydi (bosqich, ism, telefon, vaucher...)."""
+    _api_background("lead", chatId=str(chat_id), turi=turi, **fields)
+
+
+def remind_stop(chat_id, turi, reason, bosqich=""):
+    _api_background("remind_stop", chatId=str(chat_id), turi=turi, reason=reason, bosqich=bosqich)
 
 
 @bot.callback_query_handler(func=lambda call: call.data in ("rem_vaucher", "rem_obuna"))
@@ -1240,7 +1264,7 @@ def send_voucher_terms(chat_id, lang, user=None):
     """Vaucher bo'limi: qisqa tushuntirish + Shartlar / Ro'yxatdan o'tkazish / Sovg'a tugmalari."""
     if voucher_state.get(chat_id, {}).get("step") != "waiting_admin":
         voucher_state.pop(chat_id, None)
-    remind_add(chat_id, lang, "vaucher", user)
+    remind_add(chat_id, lang, "vaucher", user, "Vaucher bo'limini ochdi")
     # Shartlar bu yerda chiqmaydi — ular ro'yxatdan o'tishda, "Tanishib chiqdingizmi?" bosqichida ko'rsatiladi
     bot.send_message(chat_id, voucher_fmt(lang, "voucher_start"), parse_mode="HTML",
                      reply_markup=voucher_action_markup(lang))
@@ -1256,6 +1280,8 @@ def voucher_start_flow(call):
         return
     mode = "register" if call.data == "vch_register" else "gift"
     voucher_state[chat_id] = {"step": "name", "mode": mode, "lang": lang}
+    lead(chat_id, "vaucher", yonalish="Sovg'a" if mode == "gift" else "Faollashtirish",
+         bosqich="Ro'yxatni boshladi", tg=tg_name(call.from_user))
     key = "voucher_ask_gift_name" if mode == "gift" else "voucher_ask_name"
     bot.send_message(chat_id, TEXTS[lang][key], parse_mode="HTML",
                      reply_markup=voucher_cancel_markup(lang))
@@ -1269,7 +1295,9 @@ def voucher_cancel(call):
     if voucher_state.get(chat_id, {}).get("step") == "waiting_admin":
         return  # chek allaqachon yuborilgan — admin qaroriga qadar bekor qilinmaydi
     voucher_state.pop(chat_id, None)
-    bot.send_message(chat_id, TEXTS[lang]["voucher_cancelled"], reply_markup=get_main_reply_keyboard(lang))
+    lead(chat_id, "vaucher", bosqich="❌ Bekor qildi")
+    bot.send_message(chat_id, TEXTS[lang]["voucher_cancelled"], parse_mode="HTML",
+                     reply_markup=get_main_reply_keyboard(lang))
 
 
 @bot.callback_query_handler(func=lambda call: call.data == "vch_terms_c")
@@ -1319,9 +1347,11 @@ def voucher_check_code(chat_id, state, user_id, digits):
     if status == "Bo'sh" or own_active:
         voucher_wrong.pop(chat_id, None)
         state["code"] = code
+        lead(chat_id, "vaucher", vaucher=code, bosqich="Vaucher raqami to'g'ri")
         bot.send_message(chat_id, voucher_fmt(lang, "voucher_ok_code", code=code), parse_mode="HTML")
         return True
 
+    lead(chat_id, "vaucher", bosqich=f"Noto'g'ri/band raqam: {code}")
     left = voucher_add_wrong(chat_id)
     if status == "notfound":
         key = "voucher_not_found"
@@ -1370,6 +1400,7 @@ def voucher_handle_input(message, phone_from_contact=None):
             bot.send_message(chat_id, t["voucher_ask_name"], parse_mode="HTML")
             return
         state["name"] = text
+        lead(chat_id, "vaucher", ism=text, bosqich="Ism yozdi")
         if state["mode"] == "gift":
             state["gift_name"] = text
         state["step"] = "phone"
@@ -1381,6 +1412,7 @@ def voucher_handle_input(message, phone_from_contact=None):
             bot.send_message(chat_id, t["voucher_bad_phone"], parse_mode="HTML")
             return
         state["phone"] = phone
+        lead(chat_id, "vaucher", telefon=phone, bosqich="Telefon qoldirdi")
         if state["mode"] == "gift":
             state["gift_phone"] = phone
         state["step"] = "code"
@@ -1447,6 +1479,7 @@ def voucher_send_payment(chat_id, state):
     markup = types.InlineKeyboardMarkup(row_width=1)
     markup.add(types.InlineKeyboardButton(t["voucher_pay_btn"], url=PAYMENT_LINK))
     markup.add(types.InlineKeyboardButton(t["voucher_cancel_btn"], callback_data="vch_cancel"))
+    lead(chat_id, "vaucher", bosqich="💳 To'lovga o'tdi")
     key = "voucher_gift_pay_info" if state["mode"] == "gift" else "voucher_pay_info"
     bot.send_message(chat_id, voucher_fmt(lang, key, price=state["price"],
                                           name=state["name"], code=state["code"]),
@@ -1511,7 +1544,7 @@ def voucher_receipt(message):
         return
 
     state["step"] = "waiting_admin"
-    remind_stop(chat_id, "vaucher", "Bajarildi")
+    remind_stop(chat_id, "vaucher", "Bajarildi", "📸 Chek yubordi")
     num = state["code"][len(VOUCHER_PREFIX):]
     mode = "g" if state["mode"] == "gift" else "r"
     markup = types.InlineKeyboardMarkup(row_width=2)
@@ -1559,6 +1592,7 @@ def voucher_admin_decision(call):
         except Exception as e:
             print(f"Mijozga vaucher xabarini yuborishda xatolik: {e}")
         result = f"\n\n✅ TASDIQLANDI — {code}, {until_str} gacha"
+        lead(user_chat_id, "vaucher", bosqich=f"✅ Faollashtirildi ({until_str} gacha)")
         bot.answer_callback_query(call.id, f"Tasdiqlandi: {code}")
     else:
         res = voucher_api("release", code=code)
@@ -1571,6 +1605,7 @@ def voucher_admin_decision(call):
         except Exception as e:
             print(f"Mijozga rad xabarini yuborishda xatolik: {e}")
         result = "\n\n❌ RAD ETILDI"
+        lead(user_chat_id, "vaucher", bosqich="❌ To'lov rad etildi")
         bot.answer_callback_query(call.id, "Rad etildi")
     voucher_state.pop(user_chat_id, None)
 
